@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  NOT_REQUIRED
+  AWAITING_PAYMENT
+  AWAITING_VERIFICATION
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id            String         @id @default(cuid()) @db.VarChar(36)
+  email         String         @unique
+  password      String
+  name          String
+  phone         String?
+  address       String?
+  city          String?
+  age           Int?
+  avatar        String?
+  role          UserRole       @default(CUSTOMER)
+  orders        Order[]
+  wishlistItems WishlistItem[]
+  notifications Notification[]
+  reviews       OrderReview[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Category {
+  id          String    @id @default(cuid()) @db.VarChar(36)
+  name        String
+  slug        String    @unique
+  description String?   @db.Text
+  image       String?
+  imageWidth  Int?
+  imageHeight Int?
+  imageScale  Float?    @default(1)
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Brand {
+  id        String    @id @default(cuid()) @db.VarChar(36)
+  name      String
+  slug      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id                   String      @id @default(cuid()) @db.VarChar(36)
+  legacyId             String?     @unique @db.VarChar(64)
+  name                 String
+  slug                 String      @unique @db.VarChar(191)
+  price                Int
+  image                String
+  categoryId           String      @db.VarChar(36)
+  category             Category    @relation(fields: [categoryId], references: [id])
+  brandId              String?     @db.VarChar(36)
+  brand                Brand?      @relation(fields: [brandId], references: [id])
+  flavor               String?
+  nicotine             String?
+  volume               String?
+  series               String?
+  priceDisplay         String?
+  vgPgRatio            String?
+  seoDescription       String?     @db.Text
+  bestFor              String?
+  sourceWebsite        String?
+  catalogType          String?
+  isNewArrival         Boolean     @default(false)
+  badge                String?
+  features             String?     @db.Text
+  ctaStyle             String?
+  isTrending           Boolean     @default(false)
+  trendingDescription  String?     @db.Text
+  stock                Int         @default(100)
+  isActive             Boolean         @default(true)
+  orderItems           OrderItem[]
+  wishlistItems        WishlistItem[]
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([isNewArrival])
+  @@index([isTrending])
+}
+
+model Order {
+  id            String      @id @default(cuid()) @db.VarChar(36)
+  orderNumber   String      @unique @db.VarChar(64)
+  userId        String?     @db.VarChar(36)
+  user          User?       @relation(fields: [userId], references: [id])
+  customerName  String
+  customerPhone String
+  address       String
+  city          String
+  subtotal      Int
+  deliveryFee   Int
+  total         Int
+  status        OrderStatus @default(PENDING)
+  paymentMethod PaymentMethod @default(COD)
+  paymentStatus PaymentStatus @default(NOT_REQUIRED)
+  stockReserved Boolean     @default(false)
+  items         OrderItem[]
+  review        OrderReview?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid()) @db.VarChar(36)
+  orderId   String  @db.VarChar(36)
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String  @db.VarChar(36)
+  product   Product @relation(fields: [productId], references: [id])
+  name      String
+  price     Int
+  quantity  Int
+  image     String
+
+  @@index([orderId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid()) @db.VarChar(36)
+  userId    String   @db.VarChar(36)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String   @db.VarChar(36)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@index([userId])
+}
+
+model Notification {
+  id        String    @id @default(cuid()) @db.VarChar(36)
+  userId    String    @db.VarChar(36)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  body      String?   @db.Text
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+  @@index([userId, createdAt])
+}
+
+model OrderReview {
+  id             String   @id @default(cuid()) @db.VarChar(36)
+  orderId        String   @unique @db.VarChar(36)
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  userId         String   @db.VarChar(36)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customerName   String
+  ratingOverall  Int
+  ratingDelivery Int
+  ratingService  Int
+  ratingWebsite  Int
+  comment        String?  @db.Text
+  isPublic       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  @@index([isPublic, createdAt])
+  @@index([userId])
+}

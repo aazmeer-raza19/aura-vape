@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="50%" stop-color="#2a2a2a"/>
+      <stop offset="100%" stop-color="#151515"/>
+    </linearGradient>
+    <linearGradient id="tankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(226,200,120,0.2)"/>
+      <stop offset="100%" stop-color="rgba(196,160,82,0.05)"/>
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2c878" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8b7332" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="55" y="60" width="90" height="320" rx="8" fill="url(#goldGlow)" opacity="0.7"/>
+
+  <rect x="72" y="55" width="56" height="95" rx="6" fill="url(#tankGrad)" stroke="rgba(196,160,82,0.35)" stroke-width="1"/>
+  <rect x="78" y="75" width="44" height="55" rx="3" fill="rgba(196,160,82,0.12)"/>
+
+  <rect x="88" y="38" width="24" height="22" rx="4" fill="#1a1a1a" stroke="rgba(196,160,82,0.3)" stroke-width="1"/>
+
+  <rect x="62" y="148" width="76" height="210" rx="10" fill="url(#bodyGrad)" stroke="rgba(196,160,82,0.15)" stroke-width="1"/>
+
+  <rect x="78" y="175" width="44" height="32" rx="4" fill="#0d0d0d" stroke="#c4a052" stroke-width="0.5" opacity="0.9"/>
+  <text x="100" y="196" text-anchor="middle" fill="#e2c878" font-size="10" font-family="sans-serif">88W</text>
+
+  <circle cx="100" cy="260" r="18" fill="#1a1a1a" stroke="rgba(196,160,82,0.25)" stroke-width="1"/>
+  <circle cx="100" cy="260" r="12" fill="#252525"/>
+
+  <rect x="72" y="340" width="56" height="4" rx="2" fill="#c4a052" opacity="0.7"/>
+</svg>

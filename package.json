@@ -1,0 +1,52 @@
+{
+  "name": "aura-vape",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:import-catalog": "tsx prisma/import-catalog.ts",
+    "db:import-devices": "tsx prisma/import-devices.ts",
+    "db:import-coils": "tsx prisma/import-coils.ts",
+    "db:import-disposables": "tsx prisma/import-disposables.ts",
+    "db:import-oxva-images": "tsx prisma/import-oxva-images.ts",
+    "db:import-brand-images": "tsx prisma/import-brand-images.ts",
+    "db:expand-pod-colors": "tsx prisma/expand-pod-image-colors.ts",
+    "db:import-all": "tsx prisma/import-all-catalog.ts",
+    "db:restore-catalog": "tsx prisma/restore-catalog-from-sql.ts",
+    "db:clear-cache": "node -e \"fetch('http://localhost:3000/api/dev/clear-cache',{method:'POST'}).then(r=>r.json()).then(console.log).catch(()=>console.log('Start dev server first, then run again'))\"",
+    "db:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.3",
+    "lucide-react": "^1.18.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.22.4",
+    "typescript": "^5",
+    "xlsx": "^0.18.5"
+  }
+}

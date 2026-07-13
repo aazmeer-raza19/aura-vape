@@ -1,0 +1,16 @@
+export const PAYMENT_METHODS = {
+  COD: "COD",
+  BANK_TRANSFER: "BANK_TRANSFER",
+} as const;
+
+export type PaymentMethod = (typeof PAYMENT_METHODS)[keyof typeof PAYMENT_METHODS];
+
+export const PAYMENT_STATUSES = {
+  NOT_REQUIRED: "NOT_REQUIRED",
+  AWAITING_PAYMENT: "AWAITING_PAYMENT",
+  AWAITING_VERIFICATION: "AWAITING_VERIFICATION",
+  VERIFIED: "VERIFIED",
+  REJECTED: "REJECTED",
+} as const;
+
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[keyof typeof PAYMENT_STATUSES];

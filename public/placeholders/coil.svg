@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="coil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2c878"/>
+      <stop offset="100%" stop-color="#a08030"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="#050505"/>
+  <ellipse cx="200" cy="250" rx="100" ry="80" fill="none" stroke="url(#coil)" stroke-width="3"/>
+  <ellipse cx="200" cy="250" rx="70" ry="55" fill="none" stroke="url(#coil)" stroke-width="2" opacity="0.7"/>
+  <ellipse cx="200" cy="250" rx="40" ry="30" fill="none" stroke="url(#coil)" stroke-width="1.5" opacity="0.5"/>
+  <path d="M200 170 Q230 250 200 330 Q170 250 200 170" fill="none" stroke="url(#coil)" stroke-width="2"/>
+</svg>
